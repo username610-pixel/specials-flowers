@@ -1,87 +1,61 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Página desactivada</title>
-  <style>
-    :root{color-scheme:dark}
-    *{box-sizing:border-box}
-    html,body{width:100%;min-height:100%;margin:0}
-    body{overflow:hidden;background:#05070a;color:#edf3ff;font-family:system-ui,sans-serif}
-    .scene{position:relative;display:grid;place-items:center;width:100%;height:100vh;overflow:hidden;background:
-      radial-gradient(circle at 50% 100%,rgba(75,95,130,.16),transparent 38%),
-      linear-gradient(145deg,#090b10,#020304)}
-    .scene::before{content:"";position:absolute;inset:-20%;opacity:.18;background:
-      repeating-linear-gradient(90deg,transparent 0 89px,#394150 90px 91px),
-      repeating-linear-gradient(0deg,transparent 0 89px,#394150 90px 91px);transform:perspective(600px) rotateX(62deg) translateY(25%)}
-    .glass{position:absolute;z-index:20;width:min(82vw,620px);text-align:center;border:1px solid rgba(255,255,255,.42);border-radius:28px;padding:38px 28px;background:rgba(8,12,20,.56);box-shadow:0 20px 70px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22);backdrop-filter:blur(14px) saturate(.85);-webkit-backdrop-filter:blur(14px) saturate(.85)}
-    .glass::before{content:"";position:absolute;inset:8px;border-radius:21px;border:1px solid rgba(255,255,255,.09);pointer-events:none}
-    h1{margin:0;font-size:clamp(27px,7vw,48px);line-height:1.08;text-transform:uppercase;letter-spacing:.04em;text-shadow:0 3px 18px #000}
-    .owner{display:block;margin-top:14px;color:#bac6da;font-size:clamp(15px,3.5vw,20px);font-weight:700}
-    .status{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.08);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-    .status i{width:8px;height:8px;border-radius:50%;background:#ffb34d;box-shadow:0 0 12px #ffb34d}
-    .crew{position:absolute;inset:0;z-index:8;pointer-events:none}
-    .worker{position:absolute;bottom:8%;width:70px;height:112px;transform-origin:50% 100%;filter:drop-shadow(0 10px 8px #000)}
-    .worker .head{position:absolute;left:18px;top:0;width:34px;height:34px;border:3px solid #aab6c8;border-radius:50%;background:#202733}
-    .worker .head::after{content:"";position:absolute;left:7px;top:12px;width:15px;height:5px;border-radius:999px;background:#74d8ff;box-shadow:0 0 10px #74d8ff}
-    .worker .body{position:absolute;left:13px;top:38px;width:44px;height:54px;border-radius:14px 14px 7px 7px;background:#313947;border:3px solid #9ba6b7}
-    .worker .body::before,.worker .body::after{content:"";position:absolute;top:10px;width:13px;height:45px;border-radius:8px;background:#313947;border:3px solid #9ba6b7}
-    .worker .body::before{left:-24px;transform:rotate(25deg)}.worker .body::after{right:-24px;transform:rotate(-25deg)}
-    .worker .legs{position:absolute;left:20px;top:87px;width:30px;height:30px;border-left:8px solid #313947;border-right:8px solid #313947}
-    .w1{left:4%;animation:walk1 9s ease-in-out infinite}.w2{right:5%;bottom:18%;transform:scale(.78);animation:walk2 11s ease-in-out infinite}.w3{left:17%;bottom:18%;transform:scale(.58);animation:walk3 12s ease-in-out infinite}
-    .robot{position:absolute;width:58px;height:72px;border:3px solid #8796a9;border-radius:13px;background:#1d2633;box-shadow:0 9px 12px #000}
-    .robot::before{content:"";position:absolute;left:19px;top:-15px;width:14px;height:12px;border-left:3px solid #8796a9}
-    .robot .eye{position:absolute;left:10px;top:18px;width:38px;height:16px;border-radius:8px;background:#10151e}.robot .eye::after{content:"";position:absolute;left:5px;top:4px;width:8px;height:8px;border-radius:50%;background:#ffb34d;box-shadow:20px 0 #ffb34d}
-    .robot .arm{position:absolute;top:38px;width:15px;height:38px;border:3px solid #8796a9;border-radius:8px;background:#1d2633}.robot .arm.l{left:-15px;transform:rotate(32deg)}.robot .arm.r{right:-15px;transform:rotate(-32deg)}
-    .r1{left:28%;bottom:7%;animation:bob 3s ease-in-out infinite}.r2{right:24%;bottom:7%;transform:scale(.85);animation:bob 3.5s ease-in-out infinite reverse}
-    .toon{position:absolute;width:74px;height:92px;border:3px solid #d2c7a8;border-radius:42% 42% 35% 35%;background:#8e7652;box-shadow:0 9px 12px #000}
-    .toon::before{content:"";position:absolute;left:19px;top:26px;width:10px;height:14px;border-radius:50%;background:#fff;box-shadow:25px 0 #fff}.toon::after{content:"";position:absolute;left:25px;top:55px;width:24px;height:8px;border-radius:50%;background:#fff}
-    .t1{left:10%;bottom:-2%;transform:rotate(-7deg);animation:toon1 8s ease-in-out infinite}.t2{right:15%;bottom:-5%;transform:rotate(8deg) scale(.9);animation:toon2 9s ease-in-out infinite}
-    .tool{position:absolute;width:96px;height:7px;border-radius:4px;background:#8d96a2;transform-origin:right center}.tool::after{content:"";position:absolute;right:-12px;top:-18px;width:24px;height:44px;border-radius:50% 50% 18% 18%;background:#6a7077}
-    .w1 .tool{left:50px;top:58px;transform:rotate(-38deg)}.w2 .tool{left:-84px;top:62px;transform:rotate(35deg)}
-    .broom{position:absolute;right:9%;bottom:8%;width:120px;height:7px;border-radius:4px;background:#a48358;transform:rotate(-58deg);animation:sweep 2.5s ease-in-out infinite}.broom::after{content:"";position:absolute;left:-26px;top:-5px;width:30px;height:18px;border-radius:60% 20% 20% 60%;background:#d4bd83}
-    .confetti{position:absolute;z-index:10;bottom:-10px;width:7px;height:13px;border-radius:2px;animation:rise linear infinite}
-    .panel-piece{position:absolute;z-index:9;width:22%;height:16%;border:3px solid #2b3340;border-radius:8px;background:#141922;opacity:.88;animation:drop 10s ease-in-out infinite}
-    .p1{right:-5%;top:22%;transform:rotate(14deg)}.p2{left:-7%;top:34%;transform:rotate(-19deg);animation-delay:-4s}.p3{right:8%;top:-12%;transform:rotate(38deg);animation-delay:-7s}
-    @keyframes rise{to{transform:translate(var(--drift),-110vh) rotate(720deg)}}
-    @keyframes bob{50%{transform:translateY(-10px)}}
-    @keyframes walk1{50%{transform:translateX(15px) rotate(2deg)}}@keyframes walk2{50%{transform:translateX(-18px) scale(.78)}}@keyframes walk3{50%{transform:translateX(12px) scale(.58)}}@keyframes toon1{50%{transform:translateX(18px) rotate(5deg)}}@keyframes toon2{50%{transform:translateX(-16px) rotate(-5deg) scale(.9)}}@keyframes sweep{50%{transform:rotate(-45deg) translateX(-12px)}}
-    @keyframes drop{45%,70%{opacity:.88;transform:translateY(20vh) rotate(25deg)}}
-    @media(max-width:520px){.glass{width:86vw;padding:30px 18px}.worker{transform:scale(.78)}.w2{transform:scale(.62)}.w3{display:none}.toon.t2{right:3%}.r2{right:12%}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Página desactivada - Special’s Flowers</title>
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0}body{overflow:hidden;background:#05070b;color:#fff;font-family:system-ui,sans-serif}
+.scene{position:relative;width:100%;height:100%;overflow:hidden;background:linear-gradient(135deg,#111827,#05070b 68%,#17152a)}
+.grid{position:absolute;inset:-20%;opacity:.18;background-image:linear-gradient(#728096 1px,transparent 1px),linear-gradient(90deg,#728096 1px,transparent 1px);background-size:70px 70px;transform:perspective(600px) rotateX(58deg) translateY(24%)}
+.glass{position:absolute;z-index:30;left:50%;top:50%;width:min(86vw,650px);transform:translate(-50%,-50%);text-align:center;padding:38px 24px;border:2px solid rgba(255,255,255,.48);border-radius:26px;background:rgba(13,18,29,.58);box-shadow:0 20px 80px rgba(0,0,0,.72),inset 0 1px rgba(255,255,255,.28);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.glass h1{margin:0;font-size:clamp(27px,7vw,48px);line-height:1.05;text-transform:uppercase}.glass p{margin:14px 0 0;color:#d1daf0;font-size:clamp(16px,4vw,21px);font-weight:700}
+.badge{display:inline-flex;align-items:center;gap:9px;margin-top:24px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.09);font-size:13px;text-transform:uppercase;letter-spacing:.08em}.badge i{width:9px;height:9px;border-radius:50%;background:#ffbd55;box-shadow:0 0 14px #ffbd55}
+.worker,.robot,.toon{position:absolute;z-index:10}
+.worker{bottom:6%;width:70px;height:128px}.worker .head{position:absolute;left:18px;top:0;width:34px;height:34px;border:3px solid #aeb8c7;border-radius:50%;background:#242d3b}.worker .head:after{content:"";position:absolute;left:7px;top:13px;width:17px;height:5px;border-radius:9px;background:#74dcff;box-shadow:0 0 12px #74dcff}
+.worker .body{position:absolute;left:13px;top:38px;width:44px;height:55px;border:3px solid #aeb8c7;border-radius:13px 13px 6px 6px;background:#303948}.worker .legs{position:absolute;left:20px;top:90px;width:30px;height:34px;border-left:8px solid #303948;border-right:8px solid #303948}.worker .arm{position:absolute;top:53px;width:13px;height:50px;border:3px solid #aeb8c7;border-radius:8px;background:#303948}.worker .arm.l{left:-9px;transform:rotate(25deg)}.worker .arm.r{right:-9px;transform:rotate(-25deg)}
+.w1{left:4%;animation:walk 8s ease-in-out infinite}.w2{right:5%;bottom:15%;transform:scale(.78);animation:walk2 10s ease-in-out infinite}.w3{left:19%;bottom:17%;transform:scale(.58);animation:walk 12s ease-in-out infinite}
+.robot{bottom:7%;width:58px;height:76px;border:3px solid #94a2b5;border-radius:13px;background:#202938}.robot:before{content:"";position:absolute;left:24px;top:-15px;width:8px;height:12px;border-left:3px solid #94a2b5}.robot .eye{position:absolute;left:10px;top:19px;width:38px;height:16px;border-radius:8px;background:#0a0d12}.robot .eye:after{content:"";position:absolute;left:5px;top:4px;width:8px;height:8px;border-radius:50%;background:#ffb34d;box-shadow:20px 0 #ffb34d}.robot .arm{position:absolute;top:42px;width:15px;height:38px;border:3px solid #94a2b5;border-radius:8px;background:#202938}.robot .arm.l{left:-17px;transform:rotate(30deg)}.robot .arm.r{right:-17px;transform:rotate(-30deg)}
+.r1{left:29%;animation:bob 3s ease-in-out infinite}.r2{right:24%;bottom:7%;transform:scale(.85);animation:bob 3.5s ease-in-out infinite reverse}
+.toon{bottom:-4%;width:78px;height:98px;border:3px solid #d7caab;border-radius:45% 45% 32% 32%;background:#927a55}.toon:before{content:"";position:absolute;left:18px;top:28px;width:11px;height:14px;border-radius:50%;background:#fff;box-shadow:27px 0 #fff}.toon:after{content:"";position:absolute;left:27px;top:58px;width:24px;height:9px;border-radius:50%;background:#fff}.t1{left:12%;transform:rotate(-7deg);animation:toon 8s ease-in-out infinite}.t2{right:12%;bottom:-2%;transform:rotate(8deg) scale(.9);animation:toon2 9s ease-in-out infinite}
+.broom{position:absolute;z-index:11;right:7%;bottom:9%;width:125px;height:8px;border-radius:4px;background:#b18b55;transform:rotate(-58deg);animation:sweep 2.5s ease-in-out infinite}.broom:after{content:"";position:absolute;left:-28px;top:-6px;width:34px;height:20px;border-radius:70% 20% 20% 70%;background:#dcc58a}
+.panel{position:absolute;z-index:9;width:22%;height:17%;border:3px solid #303844;border-radius:8px;background:#171d28;box-shadow:0 12px 30px #000}.p1{right:-5%;top:20%;transform:rotate(14deg);animation:panel 9s ease-in-out infinite}.p2{left:-7%;top:36%;transform:rotate(-19deg);animation:panel 11s ease-in-out infinite reverse}.p3{right:10%;top:-12%;transform:rotate(38deg);animation:panel 13s ease-in-out infinite}
+.speck{position:absolute;z-index:12;bottom:-20px;width:8px;height:13px;border-radius:3px;animation:confetti 7s linear infinite}
+@keyframes confetti{to{transform:translate(var(--x),-110vh) rotate(720deg)}}
+@keyframes bob{50%{transform:translateY(-12px)}}@keyframes walk{50%{transform:translateX(18px) rotate(3deg)}}@keyframes walk2{50%{transform:translateX(-18px) scale(.78)}}@keyframes toon{50%{transform:translateX(20px) rotate(5deg)}}@keyframes toon2{50%{transform:translateX(-18px) rotate(-5deg) scale(.9)}}@keyframes sweep{50%{transform:rotate(-44deg) translateX(-14px)}}@keyframes panel{45%,70%{transform:translateY(20vh) rotate(32deg)}}
+@media(max-width:520px){.glass{width:86vw;padding:30px 18px}.w3,.t2{display:none}.w2{right:-1%;transform:scale(.62)}.robot.r2{right:5%}.toon.t1{left:2%}}
+</style>
 </head>
 <body>
-  <main class="scene" aria-live="polite">
-    <div class="panel-piece p1"></div><div class="panel-piece p2"></div><div class="panel-piece p3"></div>
-    <div class="glass">
-      <h1>Esta página fue desactivada</h1>
-      <span class="owner">por: usernam36_4</span>
-      <span class="status"><i></i>mantenimiento</span>
-    </div>
-    <div class="crew" aria-hidden="true">
-      <div class="worker w1"><i class="tool"></i><i class="head"></i><i class="body"></i><i class="legs"></i></div>
-      <div class="worker w2"><i class="tool"></i><i class="head"></i><i class="body"></i><i class="legs"></i></div>
-      <div class="worker w3"><i class="head"></i><i class="body"></i><i class="legs"></i></div>
-      <div class="robot r1"><i class="eye"></i><i class="arm l"></i><i class="arm r"></i></div>
-      <div class="robot r2"><i class="eye"></i><i class="arm l"></i><i class="arm r"></i></div>
-      <div class="toon t1"></div><div class="toon t2"></div><div class="broom"></div>
-    </div>
-  </main>
-  <script>
-    const scene=document.querySelector('.scene');
-    const colors=['#ffca59','#78e5d5','#b69cff','#ff7a95','#eaf0ff'];
-    for(let i=0;i<30;i++){
-      const c=document.createElement('i');
-      c.className='confetti';
-      c.style.left=(Math.random()*100)+'%';
-      c.style.animationDuration=(5+Math.random()*7)+'s';
-      c.style.animationDelay=(-Math.random()*10)+'s';
-      c.style.setProperty('--drift',((Math.random()*100)-50)+'px');
-      c.style.background=colors[i%colors.length];
-      c.style.opacity=(.35+Math.random()*0.55).toFixed(2);
-      scene.append(c);
-    }
-  </script>
+<main class="scene">
+  <div class="grid"></div>
+  <div class="panel p1"></div><div class="panel p2"></div><div class="panel p3"></div>
+  <section class="glass">
+    <h1>Esta página fue desactivada</h1>
+    <p>por: usernam36_4</p>
+    <span class="badge"><i></i>mantenimiento</span>
+  </section>
+  <div class="worker w1"><i class="head"></i><i class="body"></i><i class="arm l"></i><i class="arm r"></i><i class="legs"></i></div>
+  <div class="worker w2"><i class="head"></i><i class="body"></i><i class="arm l"></i><i class="arm r"></i><i class="legs"></i></div>
+  <div class="worker w3"><i class="head"></i><i class="body"></i><i class="arm l"></i><i class="arm r"></i><i class="legs"></i></div>
+  <div class="robot r1"><i class="eye"></i><i class="arm l"></i><i class="arm r"></i></div>
+  <div class="robot r2"><i class="eye"></i><i class="arm l"></i><i class="arm r"></i></div>
+  <div class="toon t1"></div><div class="toon t2"></div><div class="broom"></div>
+</main>
+<script>
+const scene=document.querySelector('.scene');
+const colors=['#ffca59','#78e5d5','#b69cff','#ff7a95','#eaf0ff'];
+for(let i=0;i<34;i++){
+  const c=document.createElement('i');
+  c.className='speck';
+  c.style.left=(Math.random()*100)+'%';
+  c.style.animationDuration=(4.5+Math.random()*6)+'s';
+  c.style.animationDelay=(-Math.random()*9)+'s';
+  c.style.setProperty('--x',((Math.random()*100)-50)+'px');
+  c.style.background=colors[i%colors.length];
+  c.style.opacity=String(.45+Math.random()*.5);
+  scene.append(c);
+}
+</script>
 </body>
 </html>
