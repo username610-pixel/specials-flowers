@@ -1,61 +1,87 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Adiós 2026, hola 2027</title>
-<meta name="claude:search" content="Cuenta regresiva navideña de Año Nuevo de Special’s Flowers. Empieza a las 6 pm del 31 de diciembre, según tu zona horaria, y al llegar a cero saluda a 2027.">
-<style>
-:root{color-scheme:light dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-*{box-sizing:inherit;margin:0}html,body{height:100%}
-body{font-family:system-ui,sans-serif;font-weight:800;color:#fff;text-align:center;background:linear-gradient(#0d1b4c,#7a1230 65%,#0f6b3c);overflow:hidden}
-main{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2.5vh;padding:16px;position:relative;text-shadow:0 3px 6px #000}
-img{width:min(55vw,32vh);border-radius:50%;border:8px dashed #e0313a;background:#fff;box-shadow:0 0 0 5px #ffd54a,0 0 40px #ffd54a}
-h1{font-size:clamp(26px,8vw,40px)}
-#t{display:flex;gap:10px}#t div{width:27vw;max-width:120px;padding:12px 0;border-radius:18px;border:4px solid #ffd54a;background:#c4202b}
-#t div:nth-child(2){background:#127a43}#t b{display:block;font-size:clamp(36px,12vw,56px);font-variant-numeric:tabular-nums}
-.luz{font-size:28px;white-space:nowrap;animation:p 1s infinite alternate}
-@keyframes p{to{filter:hue-rotate(90deg) brightness(1.4)}}
-i{position:fixed;top:-40px;font-style:normal;animation:f linear infinite;pointer-events:none}
-@keyframes f{to{transform:translateY(110vh) rotate(360deg)}}
-</style></head><body>
-<div style="position:fixed;left:8px;top:calc(env(safe-area-inset-top,0px) + 4px);z-index:8;font:700 11px/1.4 system-ui,sans-serif;text-align:left;color:#fff;background:#0009;padding:3px 8px;border-radius:8px;pointer-events:none;-webkit-text-stroke:0;text-shadow:none">by:usernam36_4(tiktok)<br>con ayuda de Claude</div>
-<main><div class="luz">🔴🟡🟢🔵🔴🟡🟢🔵</div><h1 id="h">🎄 Adiós 2026 🎄</h1>
-<p style="font-size:clamp(32px,10vw,48px)">Special’s Flowers</p><p id="m"></p><div id="t"><div><b id="H">00</b>horas</div><div><b id="M">00</b>min</div><div><b id="S">00</b>seg</div></div>
-<div class="luz">🎁 🎅 ⛄ 🔔 🎁</div></main>
-<script>
-let $=id=>document.getElementById(id),ini=new Date(2026,11,31,18).getTime(),fin=new Date(2027,0,1).getTime();
-function tick(){const n=Date.now(),r=Math.max(0,Math.ceil((fin-Math.max(n,ini))/1000)),f=x=>String(x).padStart(2,'0');
-$('H').textContent=f(Math.floor(r/3600));$('M').textContent=f(Math.floor(r/60)%60);$('S').textContent=f(r%60);
-$('m').textContent=n<ini?'El contador empieza hoy a las 6:00 pm (tu hora)':n<fin?'¡Falta poco para 2027!':'¡Feliz Año Nuevo! 🎆';
-$('h').textContent=n<fin?'🎄 Adiós 2026 🎄':'Adiós 2026, ¡hola 2027! 🥳';$('t').style.display=n<fin?'flex':'none'}
-for(let i=0;i<28;i++){const e=document.createElement('i');e.textContent=i%6?'❄️':'🎄';e.style.cssText=`left:${(i*37)%97}%;font-size:${12+i%4*6}px;animation-duration:${7+i%5*2}s;animation-delay:-${i*.9}s`;document.body.append(e)}
-tick();setInterval(tick,250);
-</script><style>
-#fx{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
-#big{position:fixed;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;color:#fff;font:900 34px system-ui,sans-serif;text-shadow:0 0 12px #ffd54a,0 4px 8px #000;background:#050a28e6;-webkit-text-stroke:0}
-#big b{font-size:min(36vw,190px);line-height:1}
-#ball{font-size:80px;transition:transform 1s linear;filter:drop-shadow(0 0 20px #fff)}
-.bt{position:fixed;z-index:9;bottom:calc(10px + env(safe-area-inset-bottom,0px));border:3px solid #ffd54a;border-radius:99px;background:#c4202b;color:#fff;font:800 15px system-ui;padding:10px 16px;-webkit-text-stroke:0}
-</style>
-<div id="big"></div><canvas id="fx"></canvas><button class="bt" id="mu" style="left:10px">🔊 Música</button>
-<script>
-{let ac,on=false,done=false,last=0,P=[],ms;
-const q=i=>document.getElementById(i),cv=q('fx'),g=cv.getContext('2d');
-const tone=(f,d,t='triangle',v=.15)=>{if(!on)return;const o=ac.createOscillator(),a=ac.createGain();o.type=t;o.frequency.value=f;a.gain.setValueAtTime(v,ac.currentTime);a.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(a).connect(ac.destination);o.start();o.stop(ac.currentTime+d)};
-const song='EEE-EEE-EGCDE---FFFFFEEEEDDEDG--EEE-EEE-EGCDE---FFFFFEEEGGFDC---',N={C:523,D:587,E:659,F:698,G:784};let k=0;
-const music=()=>{ac=ac||new AudioContext();ac.resume();on=!on;q('mu').textContent=on?'🔇 Silencio':'🔊 Música';clearInterval(ms);if(on)ms=setInterval(()=>{const n=song[k++%song.length];if(N[n])tone(N[n],.4)},260)};
-q('mu').onclick=music;window.startMusic=()=>{if(!on)music()};
-function boom(){const x=Math.random()*cv.width,y=cv.height*(.08+Math.random()*.5),h=Math.random()*360;for(let i=0;i<60;i++){const a=i/60*6.283,s=1+Math.random()*4;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:70,c:`hsl(${h},100%,65%)`})}tone(70+Math.random()*60,.6,'sawtooth',.2)}
-function frame(){if(cv.width!==innerWidth){cv.width=innerWidth;cv.height=innerHeight}g.clearRect(0,0,cv.width,cv.height);
-if(done){if(Math.random()<.06)boom();if(Math.random()<.5)P.push({x:Math.random()*cv.width,y:0,vx:Math.random()-.5,vy:1,l:200,c:`hsl(${Math.random()*360},90%,60%)`})}
-P=P.filter(p=>p.l-->0);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.03;g.fillStyle=p.c;g.fillRect(p.x,p.y,4,4)}requestAnimationFrame(frame)}
-frame();
-let cr;
-function credits(b){const L=['✨ CRÉDITOS ✨','Hecho por: usernam36_4 (TikTok)','Con ayuda de: Claude','🌟 LO MÁS SONADO DE 2026 🌟','⚽ Mundial 2026, con México de anfitrión','🐰 Bad Bunny, lo más escuchado en Spotify','🚪 El fenómeno de The Backrooms','🎤 KATSEYE arrasando','🧽 Los memes de Bob Esponja','🚗 La espera por GTA VI','🔥 CONTROVERSIAS 🔥','🤖 Canciones hechas con IA','🎵 “Neptune Square” y las acusaciones de usar IA','🆚 El meme “México vs. IA”','💖 Gracias por estar aquí','🎆 ¡Hola, 2027! 🎆'];
-b.style.overflow='hidden';b.innerHTML='<div id="roll" style="position:absolute;left:16px;right:16px;top:0;font-size:22px">'+L.map(t=>'<p style="margin:0 0 28px">'+t+'</p>').join('')+'</div>';
-const r=b.firstChild;r.animate([{transform:`translateY(${innerHeight}px)`},{transform:`translateY(-${r.offsetHeight}px)`}],{duration:30000,iterations:Infinity})}
-setInterval(()=>{const r=Math.ceil((fin-Date.now())/1000),b=q('big');
-if(r>10){clearTimeout(cr);b.style.display='none';done=false;last=0;return}b.style.display='flex';
-if(r>0){if(r!==last){if(!last)b.innerHTML='<div id="ball">🪩</div><b></b><div>2027 ya viene…</div>';last=r;b.querySelector('b').textContent=r;q('ball').style.transform=`translateY(${(10-r)*7}px) scale(${1+(10-r)/12})`;tone(880,.2,'square')}}
-else if(!done){done=true;b.style.background='#050a2899';b.innerHTML='<div>¡FELIZ AÑO NUEVO!</div><b>2027</b><div>Adiós 2026 🥂</div>';for(let i=0;i<4;i++)boom();cr=setTimeout(()=>credits(b),7000)}},100)}
-</script>
-</body></html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Página desactivada</title>
+  <style>
+    :root{color-scheme:dark}
+    *{box-sizing:border-box}
+    html,body{width:100%;min-height:100%;margin:0}
+    body{overflow:hidden;background:#05070a;color:#edf3ff;font-family:system-ui,sans-serif}
+    .scene{position:relative;display:grid;place-items:center;width:100%;height:100vh;overflow:hidden;background:
+      radial-gradient(circle at 50% 100%,rgba(75,95,130,.16),transparent 38%),
+      linear-gradient(145deg,#090b10,#020304)}
+    .scene::before{content:"";position:absolute;inset:-20%;opacity:.18;background:
+      repeating-linear-gradient(90deg,transparent 0 89px,#394150 90px 91px),
+      repeating-linear-gradient(0deg,transparent 0 89px,#394150 90px 91px);transform:perspective(600px) rotateX(62deg) translateY(25%)}
+    .glass{position:absolute;z-index:20;width:min(82vw,620px);text-align:center;border:1px solid rgba(255,255,255,.42);border-radius:28px;padding:38px 28px;background:rgba(8,12,20,.56);box-shadow:0 20px 70px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22);backdrop-filter:blur(14px) saturate(.85);-webkit-backdrop-filter:blur(14px) saturate(.85)}
+    .glass::before{content:"";position:absolute;inset:8px;border-radius:21px;border:1px solid rgba(255,255,255,.09);pointer-events:none}
+    h1{margin:0;font-size:clamp(27px,7vw,48px);line-height:1.08;text-transform:uppercase;letter-spacing:.04em;text-shadow:0 3px 18px #000}
+    .owner{display:block;margin-top:14px;color:#bac6da;font-size:clamp(15px,3.5vw,20px);font-weight:700}
+    .status{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.08);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+    .status i{width:8px;height:8px;border-radius:50%;background:#ffb34d;box-shadow:0 0 12px #ffb34d}
+    .crew{position:absolute;inset:0;z-index:8;pointer-events:none}
+    .worker{position:absolute;bottom:8%;width:70px;height:112px;transform-origin:50% 100%;filter:drop-shadow(0 10px 8px #000)}
+    .worker .head{position:absolute;left:18px;top:0;width:34px;height:34px;border:3px solid #aab6c8;border-radius:50%;background:#202733}
+    .worker .head::after{content:"";position:absolute;left:7px;top:12px;width:15px;height:5px;border-radius:999px;background:#74d8ff;box-shadow:0 0 10px #74d8ff}
+    .worker .body{position:absolute;left:13px;top:38px;width:44px;height:54px;border-radius:14px 14px 7px 7px;background:#313947;border:3px solid #9ba6b7}
+    .worker .body::before,.worker .body::after{content:"";position:absolute;top:10px;width:13px;height:45px;border-radius:8px;background:#313947;border:3px solid #9ba6b7}
+    .worker .body::before{left:-24px;transform:rotate(25deg)}.worker .body::after{right:-24px;transform:rotate(-25deg)}
+    .worker .legs{position:absolute;left:20px;top:87px;width:30px;height:30px;border-left:8px solid #313947;border-right:8px solid #313947}
+    .w1{left:4%;animation:walk1 9s ease-in-out infinite}.w2{right:5%;bottom:18%;transform:scale(.78);animation:walk2 11s ease-in-out infinite}.w3{left:17%;bottom:18%;transform:scale(.58);animation:walk3 12s ease-in-out infinite}
+    .robot{position:absolute;width:58px;height:72px;border:3px solid #8796a9;border-radius:13px;background:#1d2633;box-shadow:0 9px 12px #000}
+    .robot::before{content:"";position:absolute;left:19px;top:-15px;width:14px;height:12px;border-left:3px solid #8796a9}
+    .robot .eye{position:absolute;left:10px;top:18px;width:38px;height:16px;border-radius:8px;background:#10151e}.robot .eye::after{content:"";position:absolute;left:5px;top:4px;width:8px;height:8px;border-radius:50%;background:#ffb34d;box-shadow:20px 0 #ffb34d}
+    .robot .arm{position:absolute;top:38px;width:15px;height:38px;border:3px solid #8796a9;border-radius:8px;background:#1d2633}.robot .arm.l{left:-15px;transform:rotate(32deg)}.robot .arm.r{right:-15px;transform:rotate(-32deg)}
+    .r1{left:28%;bottom:7%;animation:bob 3s ease-in-out infinite}.r2{right:24%;bottom:7%;transform:scale(.85);animation:bob 3.5s ease-in-out infinite reverse}
+    .toon{position:absolute;width:74px;height:92px;border:3px solid #d2c7a8;border-radius:42% 42% 35% 35%;background:#8e7652;box-shadow:0 9px 12px #000}
+    .toon::before{content:"";position:absolute;left:19px;top:26px;width:10px;height:14px;border-radius:50%;background:#fff;box-shadow:25px 0 #fff}.toon::after{content:"";position:absolute;left:25px;top:55px;width:24px;height:8px;border-radius:50%;background:#fff}
+    .t1{left:10%;bottom:-2%;transform:rotate(-7deg);animation:toon1 8s ease-in-out infinite}.t2{right:15%;bottom:-5%;transform:rotate(8deg) scale(.9);animation:toon2 9s ease-in-out infinite}
+    .tool{position:absolute;width:96px;height:7px;border-radius:4px;background:#8d96a2;transform-origin:right center}.tool::after{content:"";position:absolute;right:-12px;top:-18px;width:24px;height:44px;border-radius:50% 50% 18% 18%;background:#6a7077}
+    .w1 .tool{left:50px;top:58px;transform:rotate(-38deg)}.w2 .tool{left:-84px;top:62px;transform:rotate(35deg)}
+    .broom{position:absolute;right:9%;bottom:8%;width:120px;height:7px;border-radius:4px;background:#a48358;transform:rotate(-58deg);animation:sweep 2.5s ease-in-out infinite}.broom::after{content:"";position:absolute;left:-26px;top:-5px;width:30px;height:18px;border-radius:60% 20% 20% 60%;background:#d4bd83}
+    .confetti{position:absolute;z-index:10;bottom:-10px;width:7px;height:13px;border-radius:2px;animation:rise linear infinite}
+    .panel-piece{position:absolute;z-index:9;width:22%;height:16%;border:3px solid #2b3340;border-radius:8px;background:#141922;opacity:.88;animation:drop 10s ease-in-out infinite}
+    .p1{right:-5%;top:22%;transform:rotate(14deg)}.p2{left:-7%;top:34%;transform:rotate(-19deg);animation-delay:-4s}.p3{right:8%;top:-12%;transform:rotate(38deg);animation-delay:-7s}
+    @keyframes rise{to{transform:translate(var(--drift),-110vh) rotate(720deg)}}
+    @keyframes bob{50%{transform:translateY(-10px)}}
+    @keyframes walk1{50%{transform:translateX(15px) rotate(2deg)}}@keyframes walk2{50%{transform:translateX(-18px) scale(.78)}}@keyframes walk3{50%{transform:translateX(12px) scale(.58)}}@keyframes toon1{50%{transform:translateX(18px) rotate(5deg)}}@keyframes toon2{50%{transform:translateX(-16px) rotate(-5deg) scale(.9)}}@keyframes sweep{50%{transform:rotate(-45deg) translateX(-12px)}}
+    @keyframes drop{45%,70%{opacity:.88;transform:translateY(20vh) rotate(25deg)}}
+    @media(max-width:520px){.glass{width:86vw;padding:30px 18px}.worker{transform:scale(.78)}.w2{transform:scale(.62)}.w3{display:none}.toon.t2{right:3%}.r2{right:12%}}
+  </style>
+</head>
+<body>
+  <main class="scene" aria-live="polite">
+    <div class="panel-piece p1"></div><div class="panel-piece p2"></div><div class="panel-piece p3"></div>
+    <div class="glass">
+      <h1>Esta página fue desactivada</h1>
+      <span class="owner">por: usernam36_4</span>
+      <span class="status"><i></i>mantenimiento</span>
+    </div>
+    <div class="crew" aria-hidden="true">
+      <div class="worker w1"><i class="tool"></i><i class="head"></i><i class="body"></i><i class="legs"></i></div>
+      <div class="worker w2"><i class="tool"></i><i class="head"></i><i class="body"></i><i class="legs"></i></div>
+      <div class="worker w3"><i class="head"></i><i class="body"></i><i class="legs"></i></div>
+      <div class="robot r1"><i class="eye"></i><i class="arm l"></i><i class="arm r"></i></div>
+      <div class="robot r2"><i class="eye"></i><i class="arm l"></i><i class="arm r"></i></div>
+      <div class="toon t1"></div><div class="toon t2"></div><div class="broom"></div>
+    </div>
+  </main>
+  <script>
+    const scene=document.querySelector('.scene');
+    const colors=['#ffca59','#78e5d5','#b69cff','#ff7a95','#eaf0ff'];
+    for(let i=0;i<30;i++){
+      const c=document.createElement('i');
+      c.className='confetti';
+      c.style.left=(Math.random()*100)+'%';
+      c.style.animationDuration=(5+Math.random()*7)+'s';
+      c.style.animationDelay=(-Math.random()*10)+'s';
+      c.style.setProperty('--drift',((Math.random()*100)-50)+'px');
+      c.style.background=colors[i%colors.length];
+      c.style.opacity=(.35+Math.random()*0.55).toFixed(2);
+      scene.append(c);
+    }
+  </script>
+</body>
+</html>
